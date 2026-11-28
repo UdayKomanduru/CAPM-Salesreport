@@ -1,0 +1,119 @@
+{
+  "name": "capm-salesreport",
+  "version": "1.0.0",
+  "description": "RPT-OTC-014 Sales Order Analytical & Operational Report (SAP CAP + Fiori Elements)",
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": {
+    "start": "cds-serve",
+    "watch": "cds watch",
+    "test": "jest --runInBand"
+  },
+  "dependencies": {
+    "@cap-js/hana": "^2",
+    "@sap-cloud-sdk/connectivity": "^4",
+    "@sap-cloud-sdk/http-client": "^4",
+    "@sap-cloud-sdk/resilience": "^4",
+    "@sap/cds": "^9",
+    "@sap/xssec": "^4",
+    "express": "^4"
+  },
+  "devDependencies": {
+    "@cap-js/cds-test": "^1.0.2",
+    "@cap-js/sqlite": "^2",
+    "@sap/cds-dk": "^9",
+    "jest": "^29"
+  },
+  "cds": {
+    "requires": {
+      "auth": {
+        "[development]": {
+          "kind": "mocked",
+          "users": {
+            "alice": {
+              "password": "alice",
+              "roles": [
+                "SalesOrderReport.Admin"
+              ],
+              "attr": {
+                "SalesOrg": [
+                  "1000",
+                  "2000",
+                  "3000"
+                ]
+              }
+            },
+            "bob": {
+              "password": "bob",
+              "roles": [
+                "SalesOrderReport.Read",
+                "SalesOrderExtension.Write"
+              ],
+              "attr": {
+                "SalesOrg": [
+                  "1000"
+                ]
+              }
+            },
+            "carol": {
+              "password": "carol",
+              "roles": [
+                "SalesOrderReport.Read"
+              ],
+              "attr": {
+                "SalesOrg": [
+                  "1000"
+                ]
+              }
+            },
+            "dave": {
+              "password": "dave",
+              "roles": []
+            }
+          }
+        }
+      },
+      "API_SALES_ORDER_SRV": {
+        "kind": "odata-v2",
+        "[production]": {
+          "credentials": {
+            "destination": "S4H_ODATA_PP",
+            "path": "/sap/opu/odata/sap/API_SALES_ORDER_SRV"
+          }
+        },
+        "model": "srv/external/API_SALES_ORDER_SRV"
+      },
+      "API_OUTBOUND_DELIVERY_SRV": {
+        "kind": "odata-v2",
+        "[production]": {
+          "credentials": {
+            "destination": "S4H_ODATA_PP",
+            "path": "/sap/opu/odata/sap/API_OUTBOUND_DELIVERY_SRV;v=0002"
+          }
+        },
+        "model": "srv/external/API_OUTBOUND_DELIVERY_SRV"
+      },
+      "API_BUSINESS_PARTNER": {
+        "kind": "odata-v2",
+        "[production]": {
+          "credentials": {
+            "destination": "S4H_ODATA_TECH",
+            "path": "/sap/opu/odata/sap/API_BUSINESS_PARTNER"
+          }
+        },
+        "model": "srv/external/API_BUSINESS_PARTNER"
+      },
+      "[production]": {
+        "auth": "xsuaa"
+      },
+      "html5-repo": true
+    },
+    "query": {
+      "limit": {
+        "default": 50,
+        "max": 50000
+      }
+    },
+    "features": {}
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "xsappname": "capm-salesreport",
+  "tenant-mode": "dedicated",
+  "description": "RPT-OTC-014 Sales Order Report",
+  "scopes": [
+    { "name": "$XSAPPNAME.SalesOrderReport.Read",      "description": "Read sales order report, KPIs, export" },
+    { "name": "$XSAPPNAME.SalesOrderExtension.Write",  "description": "Maintain BTP escalation flag and fulfilment notes" },
+    { "name": "$XSAPPNAME.SalesOrderReport.Admin",     "description": "Administer report incl. extension deletion" }
+  ],
+  "attributes": [],
+  "role-templates": [
+    { "name": "Sales_Report_Viewer",          "description": "Read-only", "scope-references": ["$XSAPPNAME.SalesOrderReport.Read"] },
+    { "name": "Sales_Logistics_Coordinator",  "description": "Read + maintain escalation and notes",
+      "scope-references": ["$XSAPPNAME.SalesOrderReport.Read", "$XSAPPNAME.SalesOrderExtension.Write"] },
+    { "name": "Sales_Report_Admin",           "description": "Administrator", "scope-references": ["$XSAPPNAME.SalesOrderReport.Admin"] }
+  ],
+  "role-collections": [
+    { "name": "Sales_Report_Viewer",         "description": "Sales Order Report - Viewer",
+      "role-template-references": ["$XSAPPNAME.Sales_Report_Viewer"] },
+    { "name": "Sales_Logistics_Coordinator", "description": "Sales Order Report - Logistics Coordinator",
+      "role-template-references": ["$XSAPPNAME.Sales_Logistics_Coordinator"] },
+    { "name": "Sales_Report_Admin",          "description": "Sales Order Report - Admin",
+      "role-template-references": ["$XSAPPNAME.Sales_Report_Admin"] }
+  ]
+}

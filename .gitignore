@@ -1,0 +1,10 @@
+node_modules/
+gen/
+dist/
+*.db
+*.sqlite
+default-env.json
+.env
+mta_archives/
+*.mtar
+app/*/node_modules/

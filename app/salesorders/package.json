@@ -1,0 +1,10 @@
+{
+  "name": "salesorders",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "ui5 build --config=ui5.yaml --clean-dest --dest dist --include-task=generateCachebusterInfo",
+    "ui5-deploy": "npm run build && npx bestzip ../../gen/app/salesorders.zip dist/*"
+  },
+  "devDependencies": { "@ui5/cli": "^4", "bestzip": "^2" }
+}

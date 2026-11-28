@@ -1,0 +1,144 @@
+_schema-version: 3.3.0
+ID: capm-salesreport
+version: 1.0.0
+description: "RPT-OTC-014 Sales Order Analytical &amp; Operational Report (SAP CAP + Fiori Elements)"
+parameters:
+  enable-parallel-deployments: true
+  deploy_mode: html5-repo
+build-parameters:
+  before-all:
+    - builder: custom
+      commands:
+        - npm ci
+        - npx cds build --production
+modules:
+  - name: capm-salesreport-srv
+    type: nodejs
+    path: gen/srv
+    parameters:
+      instances: 2
+      memory: 512M
+      buildpack: nodejs_buildpack
+    build-parameters:
+      builder: npm-ci
+    provides:
+      - name: srv-api # required by consumers of CAP services (e.g. approuter)
+        properties:
+          srv-url: ${default-url}
+    requires:
+      - name: capm-salesreport-auth
+      - name: capm-salesreport-db
+      - name: capm-salesreport-destination   # S4H_ODATA_PP / S4H_ODATA_TECH
+      - name: capm-salesreport-connectivity  # Cloud Connector (on-premise S/4HANA)
+      - name: capm-salesreport-autoscaler    # CPU/memory > 70 %
+
+  - name: capm-salesreport-db-deployer
+    type: hdb
+    path: gen/db
+    parameters:
+      buildpack: nodejs_buildpack
+    requires:
+      - name: capm-salesreport-db
+  - name: capm-salesreport
+    type: approuter.nodejs
+    path: app/router
+    parameters:
+      keep-existing-routes: true
+      disk-quota: 256M
+      memory: 256M
+    requires:
+      - name: srv-api
+        group: destinations
+        properties:
+          name: srv-api # must be used in xs-app.json as well
+          url: ~{srv-url}
+          forwardAuthToken: true
+      - name: capm-salesreport-auth
+      - name: capm-salesreport-html5-runtime
+    provides:
+      - name: app-api
+        properties:
+          app-protocol: ${protocol}
+          app-uri: ${default-uri}
+
+  - name: capm-salesreport-app-deployer
+    type: com.sap.application.content
+    path: gen
+    build-parameters:
+      build-result: app/
+      requires:
+    requires:
+      - name: capm-salesreport-auth
+      - name: srv-api
+      - name: capm-salesreport-html5-repo-host
+        parameters:
+          content-target: true
+          config:
+            HTML5Runtime_enabled: true
+
+resources:
+  - name: capm-salesreport-auth
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: xsuaa
+      service-plan: application
+      path: ./xs-security.json
+      config:
+        xsappname: capm-salesreport-${org}-${space}
+        tenant-mode: dedicated
+        oauth2-configuration:
+          credential-types:
+            - "binding-secret"
+            - "x509"
+          redirect-uris:
+            - https://*~{app-api/app-uri}/**
+    requires:
+      - name: app-api
+  - name: capm-salesreport-db
+    type: com.sap.xs.hdi-container
+    parameters:
+      service: hana
+      service-plan: hdi-shared
+
+  - name: capm-salesreport-destination
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: destination
+      service-plan: lite
+  - name: capm-salesreport-connectivity
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: connectivity
+      service-plan: lite
+  - name: capm-salesreport-autoscaler
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: autoscaler
+      service-plan: standard
+      config:
+        instance_min_count: 2
+        instance_max_count: 6
+        scaling_rules:
+          - metric_type: cpu
+            threshold: 70
+            operator: ">"
+            breach_duration_secs: 120
+            cool_down_secs: 120
+            adjustment: "+1"
+          - metric_type: memoryutil
+            threshold: 70
+            operator: ">"
+            breach_duration_secs: 120
+            cool_down_secs: 120
+            adjustment: "+1"
+
+  - name: capm-salesreport-html5-repo-host
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: html5-apps-repo
+      service-plan: app-host
+  - name: capm-salesreport-html5-runtime
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: html5-apps-repo
+      service-plan: app-runtime
