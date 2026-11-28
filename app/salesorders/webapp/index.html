@@ -1,9 +1,10 @@
 <!DOCTYPE html>
-<html>
+<html style="height:100%">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sales Order Report</title>
+  <style>html, body, #content { height: 100%; margin: 0; }</style>
   <script id="sap-ui-bootstrap"
     src="https://ui5.sap.com/resources/sap-ui-core.js"
     data-sap-ui-theme="sap_horizon"
@@ -12,7 +13,7 @@
     data-sap-ui-compatVersion="edge"
     data-sap-ui-async="true"></script>
 </head>
-<body class="sapUiBody">
-  <div data-sap-ui-component data-name="vaibe.salesreport" data-id="container" data-settings='{"id":"vaibe.salesreport"}' data-handle-validation="true"></div>
+<body class="sapUiBody" id="content" style="height:100%">
+  <div data-sap-ui-component data-name="vaibe.salesreport" data-id="container" data-height="100%" data-settings='{"id":"vaibe.salesreport"}' data-handle-validation="true"></div>
 </body>
 </html>
