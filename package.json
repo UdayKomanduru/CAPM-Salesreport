@@ -5,7 +5,8 @@
   "license": "UNLICENSED",
   "private": true,
   "scripts": {
-    "start": "cds-serve",
+    "start": "cds-serve --with-mocks --in-memory",
+    "start:prod": "cds-serve",
     "watch": "cds watch",
     "test": "jest --runInBand"
   },
