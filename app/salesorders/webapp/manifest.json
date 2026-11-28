@@ -94,7 +94,7 @@
             "settings": {
               "contextPath": "/SalesOrders",
               "variantManagement": "Page",
-              "initialLoad": "Enabled",
+              "initialLoad": "Disabled",
               "keyPerformanceIndicators": {
                 "TotalOrderValue": {
                   "description": "TotalOrderValue"
