@@ -118,27 +118,37 @@ annotate service.SalesOrders with @(
   Analytics.AggregatedProperty #OverdueDeliveries: {
     Name: 'OverdueDeliveries', AggregationMethod: 'sum', AggregatableProperty: OverdueCount, ![@Common.Label]: '{i18n>OverdueDeliveries}'
   },
+  UI.SelectionVariant #TotalOrderValue: { Text: '{i18n>TotalOrderValue}', SelectOptions: [] },
+  UI.DataPoint #TotalOrderValue: { Title: '{i18n>TotalOrderValue}', Value: { $edmJson: { $Path: '@com.sap.vocabularies.Analytics.v1.AggregatedProperty#TotalOrderValue/Name' } } },
   UI.KPI #TotalOrderValue: {
     ID: 'TotalOrderValue', ShortDescription: '{i18n>TotalOrderValue}',
-    Detail: { DefaultPresentationVariant: { Visualizations: ['@UI.Chart'] } },
-    DataPoint: { Title: '{i18n>TotalOrderValue}', Value: { $edmJson: { $Path: '@com.sap.vocabularies.Analytics.v1.AggregatedProperty#TotalOrderValue/Name' } } }
+    SelectionVariant: ![@UI.SelectionVariant#TotalOrderValue],
+    DataPoint: ![@UI.DataPoint#TotalOrderValue],
+    Detail: { DefaultPresentationVariant: { Visualizations: ['@UI.Chart'] } }
   },
+  UI.SelectionVariant #OpenOrderValue: { Text: '{i18n>OpenOrderValue}', SelectOptions: [] },
+  UI.DataPoint #OpenOrderValue: { Title: '{i18n>OpenOrderValue}', Value: { $edmJson: { $Path: '@com.sap.vocabularies.Analytics.v1.AggregatedProperty#OpenOrderValue/Name' } } },
   UI.KPI #OpenOrderValue: {
     ID: 'OpenOrderValue', ShortDescription: '{i18n>OpenOrderValue}',
-    Detail: { DefaultPresentationVariant: { Visualizations: ['@UI.Chart'] } },
-    DataPoint: { Title: '{i18n>OpenOrderValue}', Value: { $edmJson: { $Path: '@com.sap.vocabularies.Analytics.v1.AggregatedProperty#OpenOrderValue/Name' } } }
+    SelectionVariant: ![@UI.SelectionVariant#OpenOrderValue],
+    DataPoint: ![@UI.DataPoint#OpenOrderValue],
+    Detail: { DefaultPresentationVariant: { Visualizations: ['@UI.Chart'] } }
   },
+  UI.SelectionVariant #CreditBlockedOrders: { Text: '{i18n>CreditBlockedOrders}', SelectOptions: [] },
+  UI.DataPoint #CreditBlockedOrders: { Title: '{i18n>CreditBlockedOrders}', Value: { $edmJson: { $Path: '@com.sap.vocabularies.Analytics.v1.AggregatedProperty#CreditBlockedOrders/Name' } }, CriticalityCalculation: { ImprovementDirection: #Minimize, ToleranceRangeHighValue: 1, DeviationRangeHighValue: 5 } },
   UI.KPI #CreditBlockedOrders: {
     ID: 'CreditBlockedOrders', ShortDescription: '{i18n>CreditBlockedOrders}',
-    Detail: { DefaultPresentationVariant: { Visualizations: ['@UI.Chart'] } },
-    DataPoint: { Title: '{i18n>CreditBlockedOrders}', Value: { $edmJson: { $Path: '@com.sap.vocabularies.Analytics.v1.AggregatedProperty#CreditBlockedOrders/Name' } }, CriticalityCalculation: {
-      ImprovementDirection: #Minimize, DeviationRangeHighValue: 5, ToleranceRangeHighValue: 1 } }
+    SelectionVariant: ![@UI.SelectionVariant#CreditBlockedOrders],
+    DataPoint: ![@UI.DataPoint#CreditBlockedOrders],
+    Detail: { DefaultPresentationVariant: { Visualizations: ['@UI.Chart'] } }
   },
+  UI.SelectionVariant #OverdueDeliveries: { Text: '{i18n>OverdueDeliveries}', SelectOptions: [] },
+  UI.DataPoint #OverdueDeliveries: { Title: '{i18n>OverdueDeliveries}', Value: { $edmJson: { $Path: '@com.sap.vocabularies.Analytics.v1.AggregatedProperty#OverdueDeliveries/Name' } }, CriticalityCalculation: { ImprovementDirection: #Minimize, ToleranceRangeHighValue: 3, DeviationRangeHighValue: 10 } },
   UI.KPI #OverdueDeliveries: {
     ID: 'OverdueDeliveries', ShortDescription: '{i18n>OverdueDeliveries}',
-    Detail: { DefaultPresentationVariant: { Visualizations: ['@UI.Chart'] } },
-    DataPoint: { Title: '{i18n>OverdueDeliveries}', Value: { $edmJson: { $Path: '@com.sap.vocabularies.Analytics.v1.AggregatedProperty#OverdueDeliveries/Name' } }, CriticalityCalculation: {
-      ImprovementDirection: #Minimize, DeviationRangeHighValue: 10, ToleranceRangeHighValue: 3 } }
+    SelectionVariant: ![@UI.SelectionVariant#OverdueDeliveries],
+    DataPoint: ![@UI.DataPoint#OverdueDeliveries],
+    Detail: { DefaultPresentationVariant: { Visualizations: ['@UI.Chart'] } }
   },
   UI.Chart: { Title: '', ChartType: #Column, Dimensions: [SalesOrganization], DynamicMeasures: [{ $edmJson: { $AnnotationPath: '@com.sap.vocabularies.Analytics.v1.AggregatedProperty#TotalOrderValue' } }] }
 );

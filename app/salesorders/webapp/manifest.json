@@ -97,16 +97,20 @@
               "initialLoad": "Disabled",
               "keyPerformanceIndicators": {
                 "TotalOrderValue": {
-                  "description": "TotalOrderValue"
+                  "entitySet": "SalesOrders",
+                  "qualifier": "TotalOrderValue"
                 },
                 "OpenOrderValue": {
-                  "description": "OpenOrderValue"
+                  "entitySet": "SalesOrders",
+                  "qualifier": "OpenOrderValue"
                 },
                 "CreditBlockedOrders": {
-                  "description": "CreditBlockedOrders"
+                  "entitySet": "SalesOrders",
+                  "qualifier": "CreditBlockedOrders"
                 },
                 "OverdueDeliveries": {
-                  "description": "OverdueDeliveries"
+                  "entitySet": "SalesOrders",
+                  "qualifier": "OverdueDeliveries"
                 }
               },
               "controlConfiguration": {
